@@ -1,0 +1,21 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: "jdbc:h2:file:${storage.directory:./data}/ticket"
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    producer:
+      acks: all
+      properties:
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 10000
+        max.block.ms: 10000
+chamados:
+  topico-tecnico: chamado-tecnico
+  topico-financeiro: chamado-financeiro

@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: ticket-service
+  jackson:
+    deserialization:
+      fail-on-numbers-for-enums: true
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"

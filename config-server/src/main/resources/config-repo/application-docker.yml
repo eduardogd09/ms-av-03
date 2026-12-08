@@ -1,0 +1,5 @@
+storage:
+  directory: /data
+spring:
+  kafka:
+    bootstrap-servers: kafka:29092

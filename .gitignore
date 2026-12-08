@@ -1,0 +1,43 @@
+# Build e arquivos gerados
+target/
+*.class
+*.jar
+*.war
+
+# Bancos e logs locais
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+*.h2.db
+*.log
+*.log.*
+
+# Credenciais e configuracoes locais
+.env
+.env.*
+secrets/
+credentials/
+credentials.json
+secrets.json
+settings.xml
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# IDE e arquivos temporarios
+.idea/
+.vscode/
+*.iml
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+.DS_Store
+Thumbs.db
