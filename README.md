@@ -140,6 +140,8 @@ Invoke-RestMethod $financeiro
 
 - **Fase 1.** `mvn verify` terminou com sucesso e três testes aprovados na triagem. A execução dos JARs com Kafka 4.1.2 local confirmou a configuração remota, os quatro endpoints, a persistência após reinício e o consumo de mensagens com os três campos esperados nos dois tópicos.
 - **Fase 2.** `mvn verify` terminou com sucesso no Config Server e nos dois setores, com um teste aprovado por setor. O fluxo local com Kafka KRaft confirmou publicação, consumo, H2 independente, consultas, atualizações e HTTP 404 nos GETs cruzados. Os testes com Kafka incorporado também verificaram reentrega sem duplicação.
-- **Fase 3.** Revisão estática concluída. No PowerShell 5.1, respostas HTTP simuladas confirmaram 20 verificações no cenário de sucesso (código 0) e a interrupção no cenário de serviço indisponível (código 1). A execução do Compose e do Smoke-Test contra os containers é a homologação manual pendente.
+- **Fase 3.** Revisão estática concluída. No PowerShell 5.1, respostas HTTP simuladas confirmaram 20 verificações no cenário de sucesso (código 0) e a interrupção no cenário de serviço indisponível (código 1).
+
+**Homologação manual aprovada em 07/12/2026.** O usuário confirmou o build dos quatro microsserviços, a inicialização da pilha completa via Docker Compose, a operação do Config Server e do Kafka e a associação dos consumidores aos tópicos correspondentes. O Smoke-Test executado contra os containers retornou código 0. A pilha foi encerrada com sucesso. [Repositório publicado e verificado no GitHub](https://github.com/eduardogd09/ms-av-03).
 
 Consulte a [matriz de requisitos e evidências](docs/REVISAO-FINAL.md).

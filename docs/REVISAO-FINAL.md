@@ -25,13 +25,13 @@ O [Dockerfile](../Dockerfile) usa build multiestágio, com Maven e JDK 21 no est
 
 Os ajustes de entrega concentram-se no README, neste relatório, no [Smoke-Test](../scripts/Smoke-Test.ps1) e nas regras de exclusão do Git e do contexto de build Docker.
 
-## Resultado e homologação pendente
+## Resultado e homologação aprovada
 
 | Etapa | Resultado |
 | --- | --- |
 | Fase 1 | `BUILD SUCCESS`, três testes aprovados e validação local da triagem, do Config Server, do H2 e da publicação real |
 | Fase 2 | `BUILD SUCCESS`, dois testes novos aprovados e fluxo de ponta a ponta com quatro microsserviços e Kafka KRaft local |
 | Fase 3 | Revisão estática dos requisitos, Dockerfile e Compose. No PowerShell 5.1, respostas HTTP simuladas confirmaram 20 verificações no fluxo de sucesso (código 0), reconsulta após 404 transitório e interrupção diante de serviço indisponível (código 1) |
-| Homologação manual | Subir a pilha, executar `scripts/Smoke-Test.ps1`, conferir o código 0 e consultar os logs conforme o [README](../README.md) |
+| Homologação manual em 07/12/2026 | O usuário confirmou o build dos quatro microsserviços, a inicialização da pilha completa via Docker Compose, o Config Server e o Kafka operacionais e os consumidores associados aos respectivos tópicos. O Smoke-Test retornou código 0 contra os containers, que foram encerrados com sucesso. |
 
-A validação local anterior e a revisão estática sustentam a entrega funcional. A confirmação da pilha dentro de containers depende da homologação manual.
+**Status final: aprovado.** As evidências incluem a validação local, a revisão estática e a homologação da pilha em containers. O usuário confirmou a publicação e a verificação do [repositório no GitHub](https://github.com/eduardogd09/ms-av-03).
